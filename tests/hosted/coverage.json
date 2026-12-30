@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "features": [
+    {
+      "id": "LF-01",
+      "behavior": "Sort list sorts JSON objects by a numeric attribute, highest first, into a list output later steps print and count",
+      "suite": "tests/hosted/list-functions.features.spec.mjs",
+      "fixture": "A marked global flow the run creates through Automation's REST API (incoming webhook, Sort list, Filter list, Log, For each, Pick item, Log) and deletes afterwards",
+      "assertion": "The Audit log's Log step shows the sorted values as JSON, in the expected order, and the size",
+      "cleanup": "marked flow deleted after the run; earlier runs' marked flows deleted before it",
+      "lowerLevelTests": ["tests/lists.test.mjs", "tests/wiring.test.mjs"]
+    },
+    {
+      "id": "LF-02",
+      "behavior": "Filter list keeps the objects whose date attribute isn't empty, given Sort list's output through a JSON template, and a For each branch runs once per kept item",
+      "suite": "tests/hosted/list-functions.features.spec.mjs",
+      "fixture": "The same flow",
+      "assertion": "The Log step shows the kept values and their positions in the sorted list; the branch's Log ran once for each kept value",
+      "cleanup": "marked flow deleted after the run",
+      "lowerLevelTests": ["tests/lists.test.mjs"]
+    },
+    {
+      "id": "LF-03",
+      "behavior": "Pick item sorts Filter list's output by date and picks the last item into an OBJECT output",
+      "suite": "tests/hosted/list-functions.features.spec.mjs",
+      "fixture": "The same flow",
+      "assertion": "The Log step shows the picked item's value, index and JSON",
+      "cleanup": "marked flow deleted after the run",
+      "lowerLevelTests": ["tests/lists.test.mjs"]
+    },
+    {
+      "id": "LF-04",
+      "behavior": "A list the webhook sends as a JSON array, in Automation's rendering (a, b, c, with an empty last item kept), sorts in natural order, filters by starts with and picks by number",
+      "suite": "tests/hosted/list-functions.features.spec.mjs",
+      "fixture": "The same flow",
+      "assertion": "The Log steps show the naturally sorted list with the empty item last, the kept items and the second item",
+      "cleanup": "marked flow deleted after the run",
+      "lowerLevelTests": ["tests/lists.test.mjs"]
+    },
+    {
+      "id": "LF-05",
+      "behavior": "A value Sort list can't compare as a number stops the flow with the app's message",
+      "suite": "tests/hosted/list-functions.features.spec.mjs",
+      "fixture": "The same flow",
+      "assertion": "The run isn't a success, its Audit log names the item and value, and no later Log step ran",
+      "cleanup": "marked flow deleted after the run",
+      "lowerLevelTests": ["tests/lists.test.mjs"]
+    },
+    {
+      "id": "LF-06",
+      "behavior": "In the flow builder, the Sort list form shows the saved inputs, and a changed Order and Sort by save with the flow",
+      "suite": "tests/hosted/list-functions.features.spec.mjs",
+      "fixture": "A second marked global flow with one Sort list step, created and deleted by the journey",
+      "assertion": "The form shows the saved values; after Update flow, the flow's saved inputs read through the REST API have the new order and attribute and the rest unchanged",
+      "cleanup": "marked flow deleted in the journey's finally",
+      "lowerLevelTests": ["tests/app.test.mjs"]
+    },
+    {
+      "id": "LF-07",
+      "behavior": "Sort list and Filter list pass an empty result on and the flow continues to Pick item, which stops on the empty list; an empty Position stops Pick item rather than picking the first item",
+      "suite": "tests/hosted/list-functions.features.spec.mjs",
+      "fixture": "The acceptance flow",
+      "assertion": "The first Log step ran with the sorted list, the branch ran no times, Pick item stopped with the empty-list message and no later Log ran; with an empty position, Pick item stopped with the position message",
+      "cleanup": "marked flow deleted after the run",
+      "lowerLevelTests": ["tests/lists.test.mjs"]
+    }
+  ]
+}
