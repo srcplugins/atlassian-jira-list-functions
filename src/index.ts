@@ -1,11 +1,10 @@
-import Resolver from '@forge/resolver';
-import api, { route, getAppContext } from '@forge/api';
-import { registerResolvers } from './resolvers';
-import { createRovoAction } from './rovo';
+import { getAppContext } from '@forge/api';
+import { createAction } from './lists';
 
 const appContext = () => {
   const c = getAppContext();
   return { environmentType: c.environmentType, license: c.license };
 };
-export const handler = registerResolvers({ Resolver, api, route, appContext });
-export const rovoRead = createRovoAction({ api, route, appContext });
+export const sortList = createAction('sort', { appContext });
+export const filterList = createAction('filter', { appContext });
+export const pickItem = createAction('pick', { appContext });
